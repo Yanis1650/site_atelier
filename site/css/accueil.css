@@ -13,11 +13,11 @@
 .affiche .accroche { margin: 0; max-width: 44ch; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.45; color: var(--noir); }
 .affiche .actions { margin: 0; }
 .affiche-pratique { display: flex; flex-wrap: wrap; gap: 14px 40px; }
-/* Les horaires en gras, lisibles d'un coup d'œil : le jour en frappe, l'heure en Plex Sans 600 */
+/* Horaires et adresse en gras, lisibles d'un coup d'œil : le jour en frappe, le reste en Plex Sans 600 */
 .affiche .horaires { font-family: var(--texte); font-size: 17px; line-height: 1.35; gap: 6px 16px; align-items: baseline; }
 .affiche .horaires dt { color: var(--noir); font-family: var(--frappe); font-weight: 500; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; }
 .affiche .horaires dd { font-weight: 600; }
-.affiche address { font-style: normal; font-family: var(--frappe); font-size: 14.5px; }
+.affiche address { font-style: normal; font-weight: 600; font-size: 17px; line-height: 1.35; }
 
 /* 01 Le manifeste : une phrase en affiche, le reste en petit */
 .manifeste .frappe { color: var(--cognac); margin-bottom: 22px; }
@@ -57,7 +57,7 @@
   .affiche .cavalier { width: min(70vw, 36svh, 640px); }
   .affiche-infos { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 18px 48px; }
   .affiche-pratique { grid-column: 2; grid-row: 1 / span 2; flex-direction: column; }
-  .affiche .horaires { font-size: 19px; }
+  .affiche .horaires, .affiche address { font-size: 19px; }
   .manifeste .suite { grid-template-columns: 1fr 1fr; gap: 48px; }
   .deroule ol { grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 2px solid var(--noir); }
   .deroule li { padding: 26px clamp(14px, 2vw, 28px) 30px; border-bottom: 0; border-left: 2px solid var(--noir); }
