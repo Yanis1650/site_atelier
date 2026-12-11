@@ -49,7 +49,8 @@ export function verifier(racine) {
   const pages = fichiers(site).filter((f) => f.endsWith('.html'))
   const ids = new Map(pages.map((p) => [p, new Set([...readFileSync(p, 'utf8').matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]))
   const reference = readFileSync(join(site, 'index.html'), 'utf8')
-  const commun = (html, debut, fin) => entre(html, debut, fin)?.replaceAll(' aria-current="page"', '')
+  // Fins de ligne ignorées : avec core.autocrlf, git et les éditeurs écrivent tantôt \r\n, tantôt \n
+  const commun = (html, debut, fin) => entre(html, debut, fin)?.replaceAll('\r\n', '\n').replaceAll(' aria-current="page"', '')
 
   for (const page of pages) {
     const html = readFileSync(page, 'utf8')

@@ -29,7 +29,7 @@ function projet(pages) {
 test('un site propre ne remonte rien', () => {
   const racine = projet({
     'index.html': page('<p id="a">x</p><a href="/contact#b">c</a><script defer src="/a.js"></script>'),
-    'contact.html': page('<p id="b">y</p>'),
+    'contact.html': page('<p id="b">y</p>').replaceAll('\n', '\r\n'), // fins de ligne Windows : même en-tête
     'a.js': '',
   })
   assert.deepEqual(verifier(racine), [])

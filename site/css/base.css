@@ -1,12 +1,13 @@
 /* Socle commun : couleurs, polices, en-tête, boutons, formes, pied de page.
    Cinq règles tiennent l'ensemble (README, « Système de design ») :
    1. les couleurs du logo, le cuivre de son fond et le noir du cavalier, sur un fond clair neutre
-      (jamais crème) : le cuivre en bandes (affiche, métiers, pied), le reste respire ;
+      (jamais crème) : le cuivre uni en bandes courtes (affiche, encadrés, pied), jamais sous une
+      longue lecture : le savoir-faire est sur la bande pierre ;
    2. coupé net : aucun arrondi, comme un cuir tranché ;
    3. le trait de sol du logo sépare ;
    4. le téléphone en grand, et en barre fixe sur téléphone ;
-   5. une forme de fond par section au plus (lasso, fer, cavalier), le grain sur le cuivre
-      (des reflets clairs seulement : il ne doit jamais assombrir ce qui est sous le texte noir).
+   5. une forme de fond par section au plus (lasso, fer, cavalier). Plus de grain sur le cuivre :
+      même discret, il gênait la lecture (retiré le 11/12/2026).
    L'Ultra, très lourde, ne sert qu'au nom et au téléphone ; les titres sont en Rokkitt. */
 :root {
   --papier: #F4F3F0;        /* fond clair neutre */
@@ -19,7 +20,6 @@
   --cuivre: #BC8C57;
   --cuivre-sombre: #B47E4B; /* fin du dégradé, éclaircie : le noir y garde 5,3:1, 5:1 sous une forme */
   --cuir: linear-gradient(100deg, var(--cuivre-clair), var(--cuivre) 55%, var(--cuivre-sombre));
-  --grain: url(../images/formes/grain.svg);
   --affiche: 'Ultra', 'Rockwell Extra Bold', Georgia, serif;
   --titre: 'Rokkitt', Georgia, serif;
   --frappe: 'IBM Plex Mono', ui-monospace, monospace;
@@ -60,8 +60,8 @@ figure { margin: 0; }
 .evitement { position: absolute; left: var(--marge); top: -60px; z-index: 30; background: var(--noir); color: var(--papier); padding: 10px 16px; }
 .evitement:focus { top: 10px; }
 
-/* Le cuir : dégradé du logo et grain, toujours avec du noir dessus */
-.cuir { background: var(--grain), var(--cuir); color: var(--noir); }
+/* Le cuir : dégradé du logo, uni, toujours avec du noir dessus */
+.cuir { background: var(--cuir); color: var(--noir); }
 .pierre { background: var(--pierre); }
 
 /* La frappe : capitales à chasse fixe, comme les dimensions poinçonnées dans le cuir */

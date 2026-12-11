@@ -64,13 +64,16 @@ et ancres qui existent, en-tête et pied identiques sur toutes les pages, un seu
 Cinq règles, écrites en tête de `site/css/base.css` :
 
 1. **Les couleurs du logo sur un fond clair** : le cuivre de son fond (dégradé `#C99B62` vers
-   `#B47E4B`, un peu plus clair que le `#A67445` du logo, pour la lecture) en bandes (affiche,
-   métiers, titres de page, pied) et le noir du cavalier (`#16130F`) pour les titres et les boutons, sur un papier neutre `#F4F3F0` (jamais crème). Accents cognac `#8F4A22`.
+   `#B47E4B`, un peu plus clair que le `#A67445` du logo, pour la lecture), uni, en bandes courtes
+   (affiche, titres de page, encadrés, pied) et jamais sous une longue lecture : le savoir-faire est
+   sur la bande pierre `#E8E6E1`. Le noir du cavalier (`#16130F`) pour les titres et les boutons,
+   sur un papier neutre `#F4F3F0` (jamais crème). Accents cognac `#8F4A22`.
 2. **Coupé net** : aucun arrondi, comme un cuir tranché.
 3. **Le trait de sol du logo** sépare les blocs.
 4. **Le téléphone en grand**, et en barre fixe en bas de l'écran sur téléphone.
 5. **Une forme de fond par section au plus**, comme les pétales de Maison Mae : le lasso, le fer à
-   cheval ou le cavalier, en masque très pâle ; un grain de cuir (bruit SVG) sur tout le cuivre.
+   cheval ou le cavalier, en masque très pâle. Le grain de cuir qui couvrait le cuivre a été
+   retiré le 11/12/2026 : même réduit à des reflets clairs, il gênait la lecture.
 
 | Rôle | Police | Pourquoi |
 |---|---|---|
@@ -79,10 +82,10 @@ Cinq règles, écrites en tête de `site/css/base.css` :
 | Étiquettes, numéros, horaires, boutons | IBM Plex Mono 400 et 500 (OFL) | Les dimensions frappées au poinçon dans le cuir (« 778X35 » sur les photos) |
 | Texte courant | IBM Plex Sans 400 et 600 (OFL) | Lisible, sobre, de la même famille que la mono |
 
-Contrastes vérifiés : noir sur la fin du dégradé 5,3:1 (5:1 sous une forme de fond), texte sur le papier 14:1, cognac et gris des
-légendes sur le papier 6:1. Le grain du cuivre n'est fait que de reflets clairs (11/12/2026) : il ne
-baisse jamais ce contraste. L'ancien grain brun le faisait tomber à 3,1:1 par endroits. L'Ultra est très large : le téléphone se dimensionne en `vw` et se
-vérifie à 375 px et à 1440 px.
+Contrastes vérifiés : noir sur la fin du dégradé 5,3:1 (5:1 sous une forme de fond), texte sur le
+papier 14:1 et sur la pierre 12,6:1, cognac et gris des légendes sur le papier 6:1 et sur la pierre
+5,3:1. L'Ultra est très large : le téléphone se dimensionne en `vw` et se vérifie à 375 px et à
+1440 px.
 
 ## Sources (relevées le 11/12/2026)
 
