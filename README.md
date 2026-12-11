@@ -39,7 +39,7 @@ site/            servi tel quel par nginx : 4 pages HTML, aucune étape de build
   js/            refus-mesure.js : le bouton « Ne plus compter mes visites » de la confidentialité
   css/           base (socle, en-tête, boutons, pied) · composants (catalogue, tableau, comptoir)
                  accueil (affiche et sections) · pages (légales, 404) ; 200 lignes au plus par fichier
-  images/        photos en 800 et 1600 px, logo, silhouette.png (détourée)
+  images/        photos en 800 et 1600 px, logo, silhouette.png (détourée), formes/ (lasso, fer)
   polices/       Ultra, Rokkitt, IBM Plex Mono, IBM Plex Sans (woff2, servies par le site)
 deploy/          Dockerfile (nginx sans root), nginx.conf, securite.conf (CSP et en-têtes)
 compose.yaml     derrière Traefik, conteneur durci, journaux bornés
@@ -65,17 +65,20 @@ Cinq règles, écrites en tête de `site/css/base.css` :
 
 1. **L'identité tient dans l'affiche de l'accueil** (décidé le 11/12/2026) : le cuivre du logo
    (dégradé uni `#C99B62` vers `#B47E4B`, un peu plus clair que le `#A67445` du logo, pour la
-   lecture), le cavalier, le nom en Ultra, le trait de sol, et une **couture sellier** autour, en
-   pointillés de fil clair, comme une pièce de cuir cousue. Partout ailleurs : papier `#F4F3F0`
+   lecture), le cavalier, le nom en Ultra et le trait de sol (la couture en pointillés essayée
+   autour a été retirée le même jour). Partout ailleurs : papier `#F4F3F0`
    (jamais crème), bande pierre `#E8E6E1` (savoir-faire, encadrés, titres des pages légales, pied),
    noir `#16130F` pour les titres et les boutons, accents cognac `#8F4A22`.
 2. **Coupé net** : aucun arrondi, comme un cuir tranché.
 3. **Des espaces plutôt que des traits** pour séparer les blocs. Le trait de sol du logo ne reste
    que sous le titre de l'affiche.
 4. **Le téléphone en grand**, et en barre noire fixe en bas de l'écran sur téléphone.
-5. **Pas de décor sous le texte** : le grain de cuir et les formes de fond pâles (lasso, fer,
-   cavalier, inspirés des pétales de Maison Mae) ont été retirés le 11/12/2026 ; même discrets,
-   ils gênaient la lecture.
+5. **Une grande forme pâle par section au plus**, comme les pétales de Maison Mae : le lasso
+   (L'atelier), le fer à cheval (Savoir-faire), le cavalier (pages légales), en cuivre à 12 %,
+   débordant du bord, **sur les fonds clairs seulement**. Le texte y reste au-dessus de 11,5:1,
+   le cognac et le gris au-dessus de 4,8:1. Jamais de grain ni de forme sur le cuivre : le grain
+   (retiré le 11/12/2026) gênait la lecture, parce qu'il était fin comme les traits des lettres et
+   posé sur un fond moyen. Les métiers sont sur des cartes papier posées sur la bande pierre.
 
 | Rôle | Police | Pourquoi |
 |---|---|---|

@@ -3,9 +3,7 @@
 
 /* L'affiche : le cuivre du logo, le cavalier cabré sur son trait de sol, et sous le sol tout ce
    qu'il faut pour appeler ou venir sans descendre (comme l'accueil de Colombier Optique) */
-.affiche { position: relative; display: grid; grid-template-rows: auto 1fr auto auto; min-height: calc(100svh - 62px - 58px); padding: 20px var(--marge) 22px; overflow: hidden; }
-/* La couture sellier : l'affiche cousue comme une pièce de cuir, fil clair en points réguliers */
-.affiche::after { content: ""; position: absolute; inset: 8px; border: 2px dashed rgba(244, 243, 240, .8); pointer-events: none; }
+.affiche { display: grid; grid-template-rows: auto 1fr auto auto; min-height: calc(100svh - 62px - 58px); padding: 20px var(--marge) 22px; overflow: hidden; }
 .affiche-haut { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
 .affiche-scene { display: grid; align-content: end; justify-items: center; gap: 12px; padding-top: 20px; }
 .affiche .cavalier { width: min(56vw, 30svh, 640px); color: var(--noir); margin-bottom: -2px; }
@@ -56,7 +54,6 @@
 
 @media (min-width: 720px) {
   .affiche { min-height: min(calc(100svh - 76px), 860px); padding-top: 26px; }
-  .affiche::after { inset: 12px; }
   .affiche .cavalier { width: min(70vw, 36svh, 640px); }
   .affiche-infos { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 18px 48px; }
   .affiche-pratique { grid-column: 2; grid-row: 1 / span 2; flex-direction: column; }
@@ -71,6 +68,6 @@
 @media (min-width: 1080px) {
   .affiche-scene { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: end; justify-items: start; gap: 0 40px; }
   /* Le sol du logo passe à 10,4 % de la largeur du cavalier au-dessus de ses sabots : le titre s'y pose */
-  .affiche h1 { font-size: clamp(84px, 8.8vw, 170px); text-align: left; order: -1; padding-bottom: calc(min(44vw, 50svh, 600px) * .104); }
+  .affiche h1 { font-size: clamp(84px, 8.8vw, 126px); text-align: left; order: -1; padding-bottom: calc(min(44vw, 50svh, 600px) * .104); }
   .affiche .cavalier { width: min(100%, 50svh, 600px); justify-self: end; }
 }

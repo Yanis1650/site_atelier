@@ -1,11 +1,12 @@
 /* Socle commun : couleurs, polices, en-tête, boutons, formes, pied de page.
    Cinq règles tiennent l'ensemble (README, « Système de design ») :
-   1. l'identité tient dans l'affiche de l'accueil : le cuivre du logo, le cavalier, le trait de sol,
-      la couture sellier autour ; partout ailleurs, papier et pierre, noir et cognac ;
+   1. l'identité tient dans l'affiche de l'accueil : le cuivre du logo, le cavalier, le trait de sol ;
+      partout ailleurs, papier et pierre, noir et cognac ;
    2. coupé net : aucun arrondi, comme un cuir tranché ;
    3. des espaces plutôt que des traits pour séparer les blocs ;
    4. le téléphone en grand, et en barre fixe sur téléphone ;
-   5. pas de décor sous le texte : ni grain, ni formes de fond (retirés le 11/12/2026).
+   5. une grande forme pâle par section au plus (lasso, fer, cavalier), à 12 %, sur les fonds
+      clairs seulement ; jamais de grain ni de forme sur le cuivre.
    L'Ultra, très lourde, ne sert qu'au nom et au téléphone ; les titres sont en Rokkitt. */
 :root {
   --papier: #F4F3F0;        /* fond clair neutre */
@@ -22,7 +23,8 @@
   --titre: 'Rokkitt', Georgia, serif;
   --frappe: 'IBM Plex Mono', ui-monospace, monospace;
   --texte: 'IBM Plex Sans', system-ui, sans-serif;
-  --marge: clamp(18px, 5vw, 80px);
+  /* Bords du contenu : 1280 px de large au plus, centrés ; tout s'aligne dessus */
+  --marge: max(clamp(18px, 5vw, 80px), calc((100% - 1280px) / 2));
 }
 
 /* Ultra (Astigmatic, licence Apache 2.0) : le bois des affiches western.
@@ -90,6 +92,15 @@ section { padding: 64px var(--marge); }
 
 /* Barre d'appel fixe sur téléphone : l'action qui compte le plus pour un artisan */
 .barre-appel { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: center; align-items: center; gap: 12px; height: 58px; background: var(--noir); color: var(--papier); text-decoration: none; font-family: var(--frappe); font-weight: 500; font-size: 14px; letter-spacing: .06em; }
+
+/* Formes de fond, reprises du logo et du métier : grandes, pâles, débordant du bord, sur les fonds
+   clairs seulement (jamais sur le cuivre). À 12 % elles donnent de la matière sans gêner la lecture :
+   le texte y reste au-dessus de 11,5:1, le cognac et le gris au-dessus de 4,8:1. */
+.forme { position: relative; isolation: isolate; overflow: hidden; }
+.forme::before { content: ""; position: absolute; z-index: -1; pointer-events: none; background: var(--cuivre); opacity: .12; -webkit-mask: var(--motif) no-repeat center / contain; mask: var(--motif) no-repeat center / contain; }
+.forme-lasso::before { --motif: url(../images/formes/lasso.svg); width: clamp(340px, 70vw, 900px); aspect-ratio: 4 / 3; top: -60px; right: -18%; transform: rotate(-10deg); }
+.forme-fer::before { --motif: url(../images/formes/fer.svg); width: clamp(260px, 45vw, 560px); aspect-ratio: 200 / 220; bottom: -90px; left: -80px; transform: rotate(18deg); }
+.forme-cavalier::before { --motif: url(../images/silhouette.png); width: clamp(320px, 62vw, 820px); aspect-ratio: 512 / 438; bottom: -40px; right: -10%; }
 
 /* Pied de page sur la pierre, le cavalier en petit */
 .pied { padding: 48px var(--marge) 36px; display: grid; gap: 28px; background: var(--pierre); color: var(--noir); }

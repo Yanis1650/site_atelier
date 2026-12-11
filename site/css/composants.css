@@ -6,11 +6,11 @@
 .tete-page h1 { font-size: clamp(44px, 12vw, 128px); margin-bottom: 18px; }
 .tete-page p:last-child { max-width: 56ch; font-size: 17px; margin: 0; }
 
-/* En-tête de section : le numéro frappé, le titre à gauche, une phrase à droite */
+/* En-tête de section : le numéro frappé, le titre, la phrase dessous, tout aligné à gauche */
 .titre-section { display: grid; gap: 14px; margin-bottom: 32px; }
 .titre-section > .frappe { margin: 0; color: var(--cognac); }
 .titre-section h2 { font-size: clamp(38px, 10vw, 96px); }
-.titre-section p { margin: 0; max-width: 46ch; }
+.titre-section p { margin: 0; max-width: 56ch; }
 
 /* Catalogue : chaque pièce a sa fiche, numéro frappé, nom, détail en dessous */
 .catalogue { display: grid; gap: 40px; list-style: none; padding: 0; margin: 0; counter-reset: piece; }
@@ -21,15 +21,16 @@
 .fiche b { font-family: var(--titre); font-weight: 500; font-size: 27px; line-height: 1.05; color: var(--noir); }
 .fiche span { font-size: 14.5px; color: var(--gris); }
 
-/* Les quatre métiers, deux par deux, séparés par l'espace et non par des traits */
-.metiers-tableau { display: grid; gap: 44px; list-style: none; padding: 0; margin: 0; counter-reset: metier; }
-.metiers-tableau > li { counter-increment: metier; }
+/* Les quatre métiers, deux par deux, chacun sur sa carte papier : il se lit d'un bloc */
+.metiers-tableau { display: grid; gap: 16px; list-style: none; padding: 0; margin: 0; counter-reset: metier; }
+.metiers-tableau > li { counter-increment: metier; background: var(--papier); padding: clamp(22px, 3vw, 40px); }
 .metiers-tableau > li::before { content: counter(metier, decimal-leading-zero); display: block; font-family: var(--frappe); font-weight: 500; font-size: 13px; color: var(--cognac); margin-bottom: 8px; }
 .metiers-tableau h3 { font-size: clamp(28px, 7vw, 40px); margin-bottom: 12px; }
-.metiers-tableau p { margin: 0; max-width: 46ch; }
+.metiers-tableau p { margin: 0; }
 /* Le détail de chaque métier, une ligne par pièce */
-.metiers-tableau ul { list-style: none; padding: 0; margin: 16px 0 0; max-width: 46ch; }
+.metiers-tableau ul { list-style: square; padding: 0 0 0 1.1em; margin: 16px 0 0; }
 .metiers-tableau ul li { padding: 3px 0; }
+.metiers-tableau ul li::marker { color: var(--cognac); }
 
 /* Comptoir : le numéro de téléphone en très grand, puis horaires, adresse, écrire */
 .comptoir .frappe { color: var(--cognac); margin: 0 0 8px; }
@@ -47,15 +48,14 @@
 
 @media (min-width: 720px) {
   .tete-page { padding-top: 72px; padding-bottom: 40px; }
-  .titre-section { grid-template-columns: minmax(0, 1fr) minmax(0, 32ch); align-items: end; gap: 20px 56px; margin-bottom: 48px; }
-  .titre-section > .frappe { grid-column: 1 / -1; }
+  .titre-section { gap: 18px; margin-bottom: 56px; }
   .catalogue { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 56px clamp(16px, 2.4vw, 36px); align-items: start; }
   /* Mise en page de catalogue imprimé : une grande pièce, les autres décalées */
   .catalogue > li { grid-column: span 2; }
   .catalogue > li:nth-child(5n+1) { grid-column: span 3; }
   .catalogue > li:nth-child(5n+2) { grid-column: span 3; margin-top: 18%; }
   .catalogue > li:nth-child(5n+1) img, .catalogue > li:nth-child(5n+2) img { aspect-ratio: 5 / 4; }
-  .metiers-tableau { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px clamp(32px, 6vw, 96px); }
+  .metiers-tableau { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .metiers-tableau h3 { font-size: clamp(30px, 3.6vw, 52px); }
   .colonnes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 64px); }
 }
