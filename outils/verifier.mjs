@@ -7,7 +7,7 @@ import { join, relative, extname, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const LIGNES_MAX = 200
-const TEXTES = new Set(['.html', '.css', '.mjs', '.conf', '.md', '.yaml', '.txt', ''])
+const TEXTES = new Set(['.html', '.css', '.js', '.mjs', '.conf', '.md', '.yaml', '.txt', ''])
 
 function fichiers(dossier) {
   return readdirSync(dossier, { withFileTypes: true }).flatMap((e) => {
@@ -53,8 +53,12 @@ export function verifier(racine) {
 
   for (const page of pages) {
     const html = readFileSync(page, 'utf8')
-    // CSP : script-src 'none' et style-src 'self'
-    if (/<script/i.test(html)) signaler(page, 'balise <script> : la CSP n\'autorise aucun script')
+    // CSP : script-src 'self' et style-src 'self' : seulement des fichiers du site, rien en ligne
+    const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+    if (scripts.length !== (html.match(/<script\b/gi) || []).length) signaler(page, 'balise <script> mal fermée')
+    for (const [balise, attributs, contenu] of scripts) {
+      if (!/\ssrc="\/(?!\/)/.test(attributs) || contenu.trim()) signaler(page, `script en ligne ou venu d'ailleurs : la CSP n'autorise que les fichiers du site (${balise.slice(0, 60)})`)
+    }
     if (/\sstyle="/i.test(html)) signaler(page, 'attribut style : la CSP bloque les styles en ligne')
     if (/\son[a-z]+="/i.test(html)) signaler(page, 'gestionnaire d\'événement en ligne')
     if (/<form/i.test(html)) signaler(page, 'formulaire : form-action \'none\', et aucune donnée collectée')

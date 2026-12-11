@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url'
 const racine = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const site = join(racine, 'site')
 const PORT = 8095
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml','.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' }
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml','.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' }
 
 // raccourci : HSTS et upgrade-insecure-requests sont ignorés en http local, nginx les sert en vrai.
 const entetes = [...readFileSync(join(racine, 'deploy', 'securite.conf'), 'utf8').matchAll(/^add_header (\S+) "([^"]*)" always;/gm)]

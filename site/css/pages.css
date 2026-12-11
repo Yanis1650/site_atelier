@@ -8,6 +8,8 @@
 .texte li { margin-bottom: 6px; }
 .texte a { text-underline-offset: 3px; }
 .texte .maj { color: var(--gris); }
+.refus { margin: 8px 0 24px; }
+.refus p { margin: 12px 0 0; color: var(--gris); }
 
 /* Page introuvable */
 .perdu { min-height: 56svh; display: grid; align-content: end; }

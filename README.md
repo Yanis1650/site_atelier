@@ -26,13 +26,17 @@ Le menu mène aux sections ; chaque photo n'apparaît qu'une fois.
 Les anciennes pages `/savoir-faire`, `/realisations` et `/contact` ont été retirées le 11/12/2026,
 avant toute mise en ligne : pas de redirection. Elles restent dans l'historique git.
 
-**Aucune donnée collectée** : pas de formulaire, pas de cookie, pas de mesure d'audience, aucun
-contenu tiers. On joint l'atelier par téléphone (barre fixe sur mobile), e-mail ou sur place.
+**Le minimum de données** : pas de formulaire, pas de cookie, aucun contenu tiers. L'audience est
+mesurée avec l'Umami du studio (`analytics.drekky.fr`, sans cookie, comme Colombier Optique et
+Maison Mae), refusable par « Ne pas me pister » ou par le bouton de `/confidentialite`. On joint
+l'atelier par téléphone (barre fixe sur mobile), e-mail ou sur place.
 
 ## Architecture
 
 ```
-site/            servi tel quel par nginx : 4 pages HTML, aucune étape de build, aucun JavaScript
+site/            servi tel quel par nginx : 4 pages HTML, aucune étape de build
+  umami.654f12c7.js  copie du traceur Umami du studio (la même que Maison Mae et l'agence)
+  js/            refus-mesure.js : le bouton « Ne plus compter mes visites » de la confidentialité
   css/           base (socle, en-tête, formes, pied) · composants (catalogue, tableau, comptoir)
                  accueil (affiche et sections) · pages (légales, 404) ; 200 lignes au plus par fichier
   images/        photos en 800 et 1600 px, logo, silhouette.png (détourée), formes/*.svg
@@ -52,7 +56,7 @@ python -I outils/silhouette.py site/images/logo-750.png site/images/silhouette.p
 ```
 
 Le vérificateur contrôle : 200 lignes au plus par fichier (K1), pas de tiret cadratin, aucun style
-ni script en ligne (la CSP les bloquerait), une image = un `alt` et des dimensions, liens internes
+en ligne, des scripts seulement servis par le site (la CSP bloquerait le reste), une image = un `alt` et des dimensions, liens internes
 et ancres qui existent, en-tête et pied identiques sur toutes les pages, un seul `h1` par page.
 
 ## Système de design
@@ -103,6 +107,9 @@ vérifie à 375 px et à 1440 px.
 - La **directrice de la publication** (Ghislaine Coquelin) et l'accord sur les mentions légales.
 - Les **photos originales** en haute définition, et à qui elles appartiennent (mentions légales :
   « appartiennent à L'Atelier du Cuir »).
+- La **mesure d'audience** : l'accord de l'atelier, et la clause de sous-traitance RGPD dans le devis
+  (le studio héberge les statistiques). La page confidentialité annonce 25 mois de conservation au
+  plus, reprise de Colombier : vérifier que l'instance Umami l'applique.
 
 ## Avant la mise en ligne
 
@@ -114,7 +121,14 @@ Seulement sur demande de Yanis, après accord de l'atelier :
 3. Vérifier que Traefik n'enregistre pas les adresses IP, sinon corriger `site/confidentialite.html`
    (la page dit qu'aucune IP n'est gardée : c'est vrai pour nginx, pas encore vérifié pour Traefik).
 4. Confirmer l'hébergeur dans les mentions légales (OVH, comme les autres sites du studio).
-5. `DOMAINE=<domaine> docker compose up -d --build`, puis la liste de contrôle de mise en ligne du studio.
+5. **Umami** : créer le site dans `https://analytics.drekky.fr` avec le domaine, puis remplacer les
+   deux `A-RENSEIGNER` de la balise Umami dans les 4 pages : `data-website-id` (l'identifiant donné
+   par Umami) et `data-domains` (le domaine). Tant qu'ils restent, le traceur n'envoie rien, ni
+   depuis l'aperçu local ni depuis GitHub Pages.
+6. `DOMAINE=<domaine> docker compose up -d --build`, puis la liste de contrôle de mise en ligne du studio.
+7. **Kuma** : ajouter un moniteur HTTP(s) sur `https://<domaine>/` dans l'Uptime Kuma du serveur et
+   noter son id ici ; inscrire aussi le site dans `~/apps/verifications/sites.json` et
+   `~/SERVEUR_DOCUMENTATION.md` (liste de contrôle, sections 3 et 7). Vérifier qu'Umami compte la visite.
 
 ## Limites connues
 

@@ -83,7 +83,7 @@ section { padding: 64px var(--marge); }
 .cavalier { display: block; background: currentColor; -webkit-mask: url(../images/silhouette.png) no-repeat center / contain; mask: url(../images/silhouette.png) no-repeat center / contain; aspect-ratio: 512 / 438; }
 
 /* Boutons : coupés net, en frappe */
-.bouton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 20px; background: var(--noir); color: var(--papier); text-decoration: none; border: 1.5px solid var(--noir); font-family: var(--frappe); font-weight: 500; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.bouton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 20px; background: var(--noir); color: var(--papier); text-decoration: none; border: 1.5px solid var(--noir); font-family: var(--frappe); font-weight: 500; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
 .bouton:hover { background: var(--cognac); border-color: var(--cognac); }
 .bouton.contour { background: transparent; color: var(--noir); }
 .bouton.contour:hover { background: var(--noir); color: var(--papier); }

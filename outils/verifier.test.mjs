@@ -27,18 +27,22 @@ function projet(pages) {
 }
 
 test('un site propre ne remonte rien', () => {
-  const racine = projet({ 'index.html': page('<p id="a">x</p><a href="/contact#b">c</a>'), 'contact.html': page('<p id="b">y</p>') })
+  const racine = projet({
+    'index.html': page('<p id="a">x</p><a href="/contact#b">c</a><script defer src="/a.js"></script>'),
+    'contact.html': page('<p id="b">y</p>'),
+    'a.js': '',
+  })
   assert.deepEqual(verifier(racine), [])
   rmSync(racine, { recursive: true })
 })
 
 test('liens morts, ancres, styles en ligne, images et en-têtes divergents sont signalés', () => {
   const racine = projet({
-    'index.html': page('<a href="/nulle-part">x</a><a href="#absente">y</a><img src="/index.html"><p style="color:red">z</p>'),
-    'contact.html': page('<p>ok</p>', '<a href="/">Autre</a>'),
+    'index.html': page('<a href="/nulle-part">x</a><a href="#absente">y</a><img src="/index.html"><p style="color:red">z</p><script>alert(1)</script>'),
+    'contact.html': page('<p>ok</p><script src="//ailleurs.example/x.js"></script>', '<a href="/">Autre</a>'),
   })
   const erreurs = verifier(racine).join('\n')
-  for (const attendu of ['lien mort : /nulle-part', 'ancre introuvable : #absente', 'image sans alt', 'image sans width/height', 'attribut style', 'en-tête différent']) {
+  for (const attendu of ['lien mort : /nulle-part', 'ancre introuvable : #absente', 'image sans alt', 'image sans width/height', 'attribut style', 'en-tête différent', 'script en ligne ou venu d\'ailleurs : la CSP n\'autorise que les fichiers du site (<script>', 'script en ligne ou venu d\'ailleurs : la CSP n\'autorise que les fichiers du site (<script src="//ailleurs']) {
     assert.ok(erreurs.includes(attendu), `manque : ${attendu}\n${erreurs}`)
   }
   rmSync(racine, { recursive: true })

@@ -9,6 +9,9 @@
 <link rel="stylesheet" href="/css/base.css">
 <link rel="stylesheet" href="/css/composants.css">
 <link rel="stylesheet" href="/css/pages.css">
+<!-- Mesure d'audience : Umami du studio, sans cookie (README, « Avant la mise en ligne » pour les deux valeurs) -->
+<script defer src="/umami.654f12c7.js" data-host-url="https://analytics.drekky.fr" data-website-id="A-RENSEIGNER" data-domains="A-RENSEIGNER" data-do-not-track="true"></script>
+<script defer src="/js/refus-mesure.js"></script>
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -29,16 +32,25 @@
   <div class="tete-page cuir forme forme-cavalier">
     <h1>Confidentialité</h1>
     <span class="sol" aria-hidden="true"></span>
-    <p>En bref : ce site ne vous suit pas. Il ne dépose aucun cookie, ne mesure pas l'audience et ne vous demande rien.</p>
+    <p>En bref : ce site ne dépose aucun cookie et ne vous demande rien. Il compte ses visites, sans cookie et sans vous suivre ailleurs, et vous pouvez le refuser.</p>
   </div>
 
   <section class="texte">
     <h2>Ce que le site ne fait pas</h2>
     <ul>
-      <li>Aucun cookie, aucun traceur, aucune mesure d'audience.</li>
+      <li>Aucun cookie, aucun traceur publicitaire.</li>
       <li>Aucun formulaire : rien de ce que vous tapez n'est envoyé par le site.</li>
-      <li>Aucun contenu tiers : les polices, les photos et les styles viennent du site lui-même, donc aucune autre entreprise n'apprend que vous l'avez visité.</li>
+      <li>Aucun contenu tiers : les polices, les photos, les styles et le script de mesure viennent du site lui-même. La mesure d'audience part chez Drekky Studio, qui héberge le site, et chez aucune autre entreprise.</li>
     </ul>
+
+    <h2>La mesure d'audience</h2>
+    <p>La fréquentation est mesurée avec Umami, un outil libre installé chez Drekky Studio, sur le même serveur que le site, sans cookie. Votre adresse IP sert seulement à en déduire le pays, la région et la ville, puis elle n'est pas conservée. Chaque visite reçoit un identifiant calculé de façon irréversible et renouvelé chaque mois, qui ne permet pas de vous suivre d'un site à l'autre.</p>
+    <p>Ces statistiques globales (pages vues, provenance, type d'appareil) aident l'atelier à savoir ce qui sert sur son site, ce qui constitue son intérêt légitime. Elles sont conservées 25 mois au plus. Seul Drekky Studio, qui héberge le site pour le compte de l'atelier, voit les statistiques détaillées ; l'atelier n'en reçoit que des bilans globaux. Elles ne sont ni vendues, ni transmises à des fins publicitaires.</p>
+    <p>Vous pouvez refuser cette mesure en activant l'option « Ne pas me pister » (Do Not Track) de votre navigateur, ou avec le bouton ci-dessous, qui retient votre choix sur cet appareil.</p>
+    <div class="refus" data-refus hidden>
+      <button class="bouton" type="button">Ne plus compter mes visites</button>
+      <p data-refus-etat aria-live="polite"></p>
+    </div>
 
     <h2>Le journal du serveur</h2>
     <p>Pour réparer une panne, le serveur garde une ligne par page demandée : la date et l'heure, l'adresse de la page, la réponse donnée et sa taille. Il n'enregistre ni votre adresse IP, ni votre navigateur, ni la page d'où vous venez.</p>
