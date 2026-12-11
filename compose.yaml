@@ -1,0 +1,42 @@
+# Mise en ligne : DOMAINE=<domaine> docker compose up -d --build   (derrière Traefik, aucun port publié)
+# Seulement sur demande de Yanis, après accord de l'atelier et ajout du DNS (voir README).
+# Image de base à jour (failles d'Alpine ou de nginx) : docker compose build --pull web, puis up -d web.
+services:
+  web:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    expose:
+      - "8080"
+    networks:
+      - client-atelier-du-cuir
+    # Conteneur durci : sans root, sans capacités, lecture seule.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 64m
+    cpus: 0.25
+    pids_limit: 32
+    # Journal sans adresse IP (deploy/nginx.conf) : trois fichiers de 10 Mo au plus, les plus
+    # anciennes lignes effacées au-delà. Décrit dans site/confidentialite.html.
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=client-atelier-du-cuir
+      # Pas de domaine par défaut : le compose refuse de démarrer tant que DOMAINE n'est pas donné.
+      - traefik.http.routers.atelier-du-cuir.rule=Host(`${DOMAINE:?domaine du site a definir}`)
+      - traefik.http.routers.atelier-du-cuir.entrypoints=websecure
+      - traefik.http.routers.atelier-du-cuir.tls.certresolver=letsencrypt
+      - traefik.http.services.atelier-du-cuir.loadbalancer.server.port=8080
+
+networks:
+  client-atelier-du-cuir:
+    external: true

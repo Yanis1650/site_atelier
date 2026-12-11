@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "atelier-du-cuir",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["outils/apercu.mjs"],
+      "port": 8095
+    }
+  ]
+}

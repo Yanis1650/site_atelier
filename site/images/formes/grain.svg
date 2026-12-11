@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240">
+  <!-- Grain de cuir posé sur le dégradé cuivre : un bruit brun, transparent par endroits -->
+  <filter id="g" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="4" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 .09  0 0 0 0 .06  0 0 0 0 .04  1.9 0 0 0 -.84"/>
+  </filter>
+  <rect width="240" height="240" filter="url(#g)"/>
+</svg>

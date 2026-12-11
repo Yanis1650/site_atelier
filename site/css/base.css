@@ -1,0 +1,125 @@
+/* Socle commun : couleurs, polices, en-tête, boutons, formes, pied de page.
+   Cinq règles tiennent l'ensemble (README, « Système de design ») :
+   1. les couleurs du logo, le cuivre de son fond et le noir du cavalier, sur un fond clair neutre
+      (jamais crème) : le cuivre en bandes (affiche, métiers, pied), le reste respire ;
+   2. coupé net : aucun arrondi, comme un cuir tranché ;
+   3. le trait de sol du logo sépare ;
+   4. le téléphone en grand, et en barre fixe sur téléphone ;
+   5. une forme de fond par section au plus (lasso, fer, cavalier), le grain sur le cuivre.
+   L'Ultra, très lourde, ne sert qu'au nom et au téléphone ; les titres sont en Rokkitt. */
+:root {
+  --papier: #F4F3F0;        /* fond clair neutre */
+  --pierre: #E8E6E1;        /* bande claire */
+  --noir: #16130F;          /* silhouette du logo : titres, boutons */
+  --encre: #2A211B;         /* texte courant (14:1 sur le papier) */
+  --cognac: #8F4A22;        /* cuir des photos : numéros et accents (6:1 sur le papier) */
+  --gris: #645B53;          /* légendes (6:1 sur le papier) */
+  --cuivre-clair: #C99B62;
+  --cuivre: #BC8C57;
+  --cuivre-sombre: #A67445; /* limite du dégradé : le texte noir y garde 4,6:1 */
+  --cuir: linear-gradient(100deg, var(--cuivre-clair), var(--cuivre) 55%, var(--cuivre-sombre));
+  --grain: url(../images/formes/grain.svg);
+  --affiche: 'Ultra', 'Rockwell Extra Bold', Georgia, serif;
+  --titre: 'Rokkitt', Georgia, serif;
+  --frappe: 'IBM Plex Mono', ui-monospace, monospace;
+  --texte: 'IBM Plex Sans', system-ui, sans-serif;
+  --marge: clamp(18px, 5vw, 80px);
+}
+
+/* Ultra (Astigmatic, licence Apache 2.0) : le bois des affiches western.
+   IBM Plex Mono et Sans (licence SIL OFL 1.1) : les chiffres frappés au poinçon, puis le texte.
+   Paquets Fontsource : @fontsource/ultra 5.3.1, ibm-plex-mono 5.3.2, ibm-plex-sans 5.3.1. */
+@font-face { font-family: 'Ultra'; font-display: swap; src: url(../polices/ultra-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Ultra'; font-display: swap; src: url(../polices/ultra-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; font-display: swap; src: url(../polices/ibm-plex-mono-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; font-display: swap; src: url(../polices/ibm-plex-mono-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 500; font-display: swap; src: url(../polices/ibm-plex-mono-latin-500-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 500; font-display: swap; src: url(../polices/ibm-plex-mono-latin-ext-500-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 400; font-display: swap; src: url(../polices/ibm-plex-sans-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 400; font-display: swap; src: url(../polices/ibm-plex-sans-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 600; font-display: swap; src: url(../polices/ibm-plex-sans-latin-600-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 600; font-display: swap; src: url(../polices/ibm-plex-sans-latin-ext-600-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF; }
+
+/* Rokkitt (licence SIL OFL 1.1, @fontsource/rokkitt 5.3.1) : la même famille d'égyptiennes, plus légère */
+@font-face { font-family: 'Rokkitt'; font-weight: 500; font-display: swap; src: url(../polices/rokkitt-latin-500-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Rokkitt'; font-weight: 500; font-display: swap; src: url(../polices/rokkitt-latin-ext-500-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF; }
+
+/* ============ Base : téléphone d'abord ============ */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { margin: 0; background: var(--papier); color: var(--encre); font-family: var(--texte); font-size: 16px; line-height: 1.6; -webkit-text-size-adjust: 100%; padding-bottom: 58px; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--titre); font-weight: 500; line-height: 1; margin: 0; color: var(--noir); }
+p { margin: 0 0 1em; }
+figure { margin: 0; }
+:focus-visible { outline: 2px solid var(--cognac); outline-offset: 3px; }
+.cuir :focus-visible { outline-color: var(--noir); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.evitement { position: absolute; left: var(--marge); top: -60px; z-index: 30; background: var(--noir); color: var(--papier); padding: 10px 16px; }
+.evitement:focus { top: 10px; }
+
+/* Le cuir : dégradé du logo et grain, toujours avec du noir dessus */
+.cuir { background: var(--grain), var(--cuir); color: var(--noir); }
+.pierre { background: var(--pierre); }
+
+/* La frappe : capitales à chasse fixe, comme les dimensions poinçonnées dans le cuir */
+.frappe { font-family: var(--frappe); font-weight: 500; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; }
+.sol { display: block; height: 2px; background: currentColor; border: 0; margin: 0; }
+
+section { padding: 64px var(--marge); }
+
+/* En-tête clair : le nom en bois d'affiche, trois entrées en frappe */
+.entete { position: sticky; top: 0; z-index: 20; background: var(--papier); border-bottom: 1.5px solid var(--noir); display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 0 var(--marge); height: 62px; }
+.marque { display: flex; align-items: center; gap: 10px; min-height: 48px; text-decoration: none; color: var(--noir); }
+.marque .cavalier { width: 38px; height: 33px; }
+.marque strong { font-family: var(--affiche); font-weight: 400; font-size: 17px; letter-spacing: .02em; display: none; }
+.navigation { display: flex; gap: 12px; font-size: 11.5px; }
+.navigation a { text-decoration: none; padding: 22px 0 19px; border-bottom: 3px solid transparent; }
+.navigation a:hover, .navigation a[aria-current="page"] { border-color: var(--cognac); color: var(--cognac); }
+.entete .appel { display: none; }
+
+/* Le cavalier du logo, détouré, servi en masque : il prend la couleur du texte */
+.cavalier { display: block; background: currentColor; -webkit-mask: url(../images/silhouette.png) no-repeat center / contain; mask: url(../images/silhouette.png) no-repeat center / contain; aspect-ratio: 512 / 438; }
+
+/* Boutons : coupés net, en frappe */
+.bouton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 20px; background: var(--noir); color: var(--papier); text-decoration: none; border: 1.5px solid var(--noir); font-family: var(--frappe); font-weight: 500; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.bouton:hover { background: var(--cognac); border-color: var(--cognac); }
+.bouton.contour { background: transparent; color: var(--noir); }
+.bouton.contour:hover { background: var(--noir); color: var(--papier); }
+.lien { font-family: var(--frappe); font-weight: 500; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; text-underline-offset: 6px; text-decoration-thickness: 2px; display: inline-block; padding: 12px 0; }
+
+/* Barre d'appel fixe sur téléphone : l'action qui compte le plus pour un artisan */
+.barre-appel { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: center; align-items: center; gap: 12px; height: 58px; background: var(--cuivre-clair); color: var(--noir); text-decoration: none; font-family: var(--frappe); font-weight: 500; font-size: 14px; letter-spacing: .06em; border-top: 2px solid var(--noir); }
+
+/* Formes de fond, reprises du logo et du métier : un masque teinté, très pâle, débordant */
+.forme { position: relative; isolation: isolate; overflow: hidden; }
+/* Cuivre pâle sur le papier, noir très pâle sur le cuir */
+.forme::before { content: ""; position: absolute; z-index: -1; pointer-events: none; background: var(--cuivre); opacity: .22; -webkit-mask: var(--motif) no-repeat center / contain; mask: var(--motif) no-repeat center / contain; }
+.cuir.forme::before { background: var(--noir); opacity: .07; }
+.forme-lasso::before { --motif: url(../images/formes/lasso.svg); width: clamp(340px, 70vw, 900px); aspect-ratio: 4 / 3; top: -60px; right: -18%; transform: rotate(-10deg); }
+.forme-fer::before { --motif: url(../images/formes/fer.svg); width: clamp(260px, 45vw, 560px); aspect-ratio: 200 / 220; bottom: -90px; left: -80px; transform: rotate(18deg); }
+.forme-cavalier::before { --motif: url(../images/silhouette.png); width: clamp(320px, 62vw, 820px); aspect-ratio: 512 / 438; bottom: -40px; right: -10%; }
+
+/* Pied de page sur le cuir, le cavalier sur son trait de sol */
+.pied { padding: 48px var(--marge) 36px; display: grid; gap: 28px; }
+.pied .cavalier { width: 140px; }
+.pied strong { display: block; font-family: var(--affiche); font-weight: 400; font-size: clamp(30px, 7vw, 52px); line-height: 1; }
+.pied p { margin: 10px 0 0; max-width: 46ch; }
+.pied-liens, .legal { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.pied-liens a, .legal a { display: inline-block; padding: 10px 0; }
+.legal { margin-top: 6px; opacity: .85; }
+
+/* ============ Tablette et plus ============ */
+@media (min-width: 720px) {
+  body { font-size: 17px; padding-bottom: 0; }
+  .barre-appel { display: none; }
+  .entete { height: 76px; }
+  .marque strong { display: block; font-size: 20px; }
+  .marque .cavalier { width: 50px; height: 43px; }
+  .navigation { gap: clamp(20px, 3vw, 36px); font-size: 13px; }
+  .navigation a { padding: 29px 0 26px; }
+  .entete .appel { display: inline-flex; }
+  section { padding: clamp(80px, 9vw, 136px) var(--marge); }
+  .pied { grid-template-columns: auto 1fr; align-items: end; gap: 28px 48px; }
+}

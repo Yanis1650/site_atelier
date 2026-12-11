@@ -1,0 +1,57 @@
+/* Pages intérieures : métiers, déroulé d'une commande, catalogue complet, contact, textes légaux. */
+
+/* Savoir-faire : un métier par bloc, la photo puis le texte, numéro frappé */
+.metiers { display: grid; gap: 72px; counter-reset: metier; }
+.metier { counter-increment: metier; }
+.metier img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.metier .frappe { color: var(--cognac); margin: 22px 0 10px; }
+.metier .frappe::before { content: counter(metier, decimal-leading-zero) " · "; }
+.metier h2 { font-size: clamp(38px, 9vw, 76px); margin-bottom: 14px; }
+.metier ul { list-style: none; padding: 0; margin: 20px 0 0; border-top: 2px solid var(--cuivre-sombre); }
+.metier li { padding: 9px 0; border-bottom: 1px solid rgba(42, 33, 27, .18); }
+
+/* Déroulé d'une commande ou d'une réparation, sur le cuir */
+.deroule ol { list-style: none; padding: 0; margin: 0; display: grid; counter-reset: pas; border-top: 2px solid var(--noir); }
+.deroule li { counter-increment: pas; padding: 20px 0 22px; border-bottom: 2px solid var(--noir); }
+.deroule li::before { content: counter(pas, decimal-leading-zero); display: block; font-family: var(--frappe); font-weight: 500; font-size: 13px; margin-bottom: 8px; }
+.deroule h3 { font-size: clamp(26px, 6vw, 36px); margin-bottom: 8px; }
+.deroule p { margin: 0; max-width: 34ch; }
+.deroule .note { margin-top: 28px; }
+
+/* Dernière case du catalogue : la pièce de quelqu'un d'autre, à commander */
+.carte-commande { display: grid; align-content: space-between; gap: 24px; min-height: 100%; padding: 22px; text-decoration: none; }
+.carte-commande .cavalier { width: 70%; justify-self: end; }
+.carte-commande b { font-family: var(--affiche); font-weight: 400; font-size: clamp(28px, 4vw, 44px); line-height: 1; }
+.carte-commande:hover b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
+/* Contact : conseils et accès sous le comptoir */
+.avant-venir { display: grid; gap: 40px; padding-top: 0; }
+.avant-venir h2 { font-size: clamp(30px, 6vw, 48px); margin-bottom: 14px; }
+.avant-venir p { max-width: 52ch; }
+.encadre { padding: 26px; }
+.encadre p:last-child { margin: 0; }
+
+/* Textes légaux : une colonne lisible, sur le noir */
+.texte { max-width: 74ch; }
+.texte h2 { font-size: clamp(26px, 5vw, 38px); margin: 48px 0 14px; }
+.texte h2:first-child { margin-top: 0; }
+.texte ul { padding-left: 1.2em; }
+.texte li { margin-bottom: 6px; }
+.texte a { text-underline-offset: 3px; }
+.texte .maj { color: var(--gris); }
+
+/* Page introuvable */
+.perdu { min-height: 56svh; display: grid; align-content: end; }
+
+@media (min-width: 720px) {
+  .metier { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 80px); align-items: end; }
+  .metier:nth-child(even) > figure { order: 2; }
+  .metier .frappe { margin-top: 0; }
+  .metier h2 { font-size: clamp(36px, 4.2vw, 68px); }
+  .deroule ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .deroule li { padding: 26px clamp(14px, 2vw, 28px) 30px; border-bottom: 0; border-left: 2px solid var(--noir); }
+  .deroule li:first-child { border-left: 0; padding-left: 0; }
+  .deroule ol { border-bottom: 2px solid var(--noir); }
+  .avant-venir { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .encadre { padding: 34px; }
+}
