@@ -79,7 +79,8 @@ section { padding: 64px var(--marge); }
 .navigation a { text-decoration: none; padding: 22px 0 19px; border-bottom: 3px solid transparent; }
 /* aria-current : posé par js/menu.js sur la rubrique de la section en cours de lecture */
 .navigation a:hover, .navigation a[aria-current] { border-color: var(--cognac); color: var(--cognac); }
-.entete .appel { display: none; }
+/* Sur téléphone, la barre d'appel fixe remplace tous les boutons « appel » (en-tête, affiche) */
+.bouton.appel { display: none; }
 
 /* Le cavalier du logo, détouré, servi en masque : il prend la couleur du texte */
 .cavalier { display: block; background: currentColor; -webkit-mask: url(../images/silhouette.png) no-repeat center / contain; mask: url(../images/silhouette.png) no-repeat center / contain; aspect-ratio: 512 / 438; }
@@ -121,7 +122,7 @@ section { padding: 64px var(--marge); }
   .marque .cavalier { width: 50px; height: 43px; }
   .navigation { gap: clamp(20px, 3vw, 36px); font-size: 13px; }
   .navigation a { padding: 29px 0 26px; }
-  .entete .appel { display: inline-flex; }
+  .bouton.appel { display: inline-flex; }
   section { padding: clamp(80px, 9vw, 136px) var(--marge); }
   .pied { grid-template-columns: auto 1fr; align-items: end; gap: 28px 48px; }
 }

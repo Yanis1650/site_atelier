@@ -20,7 +20,7 @@ Le menu mène aux sections ; chaque photo n'apparaît qu'une fois.
 | `/#atelier` | 01 L'atelier | Le manifeste et l'avis Google |
 | `/#savoir-faire` | 02 Savoir-faire | Harnachement, maroquinerie, garnissage, réparation, chacun avec sa liste ; déroulé d'une commande |
 | `/#realisations` | 03 Réalisations | Les 9 photos, numérotées comme un catalogue de sellerie, et une case « La vôtre ? » |
-| `/#contact` | 04 Venir à l'atelier | Téléphone en grand, horaires jour par jour, adresse, itinéraire, e-mail, conseils avant de venir |
+| `/#contact` | 04 Contact | Téléphone en grand, horaires (comme sur l'affiche), adresse, itinéraire, e-mail, Instagram |
 | `/mentions-legales`, `/confidentialite`, `/404` | Pages à part | Pages légales et page introuvable |
 
 Les anciennes pages `/savoir-faire`, `/realisations` et `/contact` ont été retirées le 11/12/2026,
