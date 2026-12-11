@@ -37,9 +37,9 @@ l'atelier par téléphone (barre fixe sur mobile), e-mail ou sur place.
 site/            servi tel quel par nginx : 4 pages HTML, aucune étape de build
   umami.654f12c7.js  copie du traceur Umami du studio (la même que Maison Mae et l'agence)
   js/            refus-mesure.js : le bouton « Ne plus compter mes visites » de la confidentialité
-  css/           base (socle, en-tête, formes, pied) · composants (catalogue, tableau, comptoir)
+  css/           base (socle, en-tête, boutons, pied) · composants (catalogue, tableau, comptoir)
                  accueil (affiche et sections) · pages (légales, 404) ; 200 lignes au plus par fichier
-  images/        photos en 800 et 1600 px, logo, silhouette.png (détourée), formes/*.svg
+  images/        photos en 800 et 1600 px, logo, silhouette.png (détourée)
   polices/       Ultra, Rokkitt, IBM Plex Mono, IBM Plex Sans (woff2, servies par le site)
 deploy/          Dockerfile (nginx sans root), nginx.conf, securite.conf (CSP et en-têtes)
 compose.yaml     derrière Traefik, conteneur durci, journaux bornés
@@ -63,17 +63,19 @@ et ancres qui existent, en-tête et pied identiques sur toutes les pages, un seu
 
 Cinq règles, écrites en tête de `site/css/base.css` :
 
-1. **Les couleurs du logo sur un fond clair** : le cuivre de son fond (dégradé `#C99B62` vers
-   `#B47E4B`, un peu plus clair que le `#A67445` du logo, pour la lecture), uni, en bandes courtes
-   (affiche, titres de page, encadrés, pied) et jamais sous une longue lecture : le savoir-faire est
-   sur la bande pierre `#E8E6E1`. Le noir du cavalier (`#16130F`) pour les titres et les boutons,
-   sur un papier neutre `#F4F3F0` (jamais crème). Accents cognac `#8F4A22`.
+1. **L'identité tient dans l'affiche de l'accueil** (décidé le 11/12/2026) : le cuivre du logo
+   (dégradé uni `#C99B62` vers `#B47E4B`, un peu plus clair que le `#A67445` du logo, pour la
+   lecture), le cavalier, le nom en Ultra, le trait de sol, et une **couture sellier** autour, en
+   pointillés de fil clair, comme une pièce de cuir cousue. Partout ailleurs : papier `#F4F3F0`
+   (jamais crème), bande pierre `#E8E6E1` (savoir-faire, encadrés, titres des pages légales, pied),
+   noir `#16130F` pour les titres et les boutons, accents cognac `#8F4A22`.
 2. **Coupé net** : aucun arrondi, comme un cuir tranché.
-3. **Le trait de sol du logo** sépare les blocs.
-4. **Le téléphone en grand**, et en barre fixe en bas de l'écran sur téléphone.
-5. **Une forme de fond par section au plus**, comme les pétales de Maison Mae : le lasso, le fer à
-   cheval ou le cavalier, en masque très pâle. Le grain de cuir qui couvrait le cuivre a été
-   retiré le 11/12/2026 : même réduit à des reflets clairs, il gênait la lecture.
+3. **Des espaces plutôt que des traits** pour séparer les blocs. Le trait de sol du logo ne reste
+   que sous le titre de l'affiche.
+4. **Le téléphone en grand**, et en barre noire fixe en bas de l'écran sur téléphone.
+5. **Pas de décor sous le texte** : le grain de cuir et les formes de fond pâles (lasso, fer,
+   cavalier, inspirés des pétales de Maison Mae) ont été retirés le 11/12/2026 ; même discrets,
+   ils gênaient la lecture.
 
 | Rôle | Police | Pourquoi |
 |---|---|---|
@@ -82,7 +84,7 @@ Cinq règles, écrites en tête de `site/css/base.css` :
 | Étiquettes, numéros, horaires, boutons | IBM Plex Mono 400 et 500 (OFL) | Les dimensions frappées au poinçon dans le cuir (« 778X35 » sur les photos) |
 | Texte courant | IBM Plex Sans 400 et 600 (OFL) | Lisible, sobre, de la même famille que la mono |
 
-Contrastes vérifiés : noir sur la fin du dégradé 5,3:1 (5:1 sous une forme de fond), texte sur le
+Contrastes vérifiés : noir sur la fin du dégradé 5,3:1, texte sur le
 papier 14:1 et sur la pierre 12,6:1, cognac et gris des légendes sur le papier 6:1 et sur la pierre
 5,3:1. L'Ultra est très large : le téléphone se dimensionne en `vw` et se vérifie à 375 px et à
 1440 px.

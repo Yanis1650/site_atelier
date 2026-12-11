@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke="#000" stroke-linecap="round">
-  <!-- Boucle de lasso reprise du logo : servie en masque CSS, la couleur vient de la feuille de style -->
-  <path stroke-width="6" d="M330 170C360 90 250 30 160 45 60 62 20 140 60 200s180 70 260 15c25-17 32-35 10-45-15-7-30 5-20 20 20 35 50 70 88 90"/>
-  <path stroke-width="2.5" d="M336 176C368 92 254 38 162 53 68 70 30 142 68 198s174 66 250 13"/>
-</svg>

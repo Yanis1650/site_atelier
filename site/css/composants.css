@@ -1,46 +1,41 @@
 /* Blocs partagés : titre de page, catalogue de pièces, tableau des métiers, comptoir (contact). */
 
-/* Titre des pages intérieures : une bande de cuir, le titre posé sur son trait de sol */
+/* Titre des pages intérieures, sur la pierre */
 .tete-page { padding: 44px var(--marge) 28px; }
 .tete-page .frappe { margin: 0 0 18px; }
 .tete-page h1 { font-size: clamp(44px, 12vw, 128px); margin-bottom: 18px; }
-.tete-page .sol { margin-bottom: 18px; }
 .tete-page p:last-child { max-width: 56ch; font-size: 17px; margin: 0; }
 
-/* En-tête de section : le titre à gauche, une ligne frappée à droite, le trait de sol dessous */
+/* En-tête de section : le numéro frappé, le titre à gauche, une phrase à droite */
 .titre-section { display: grid; gap: 14px; margin-bottom: 32px; }
 .titre-section > .frappe { margin: 0; color: var(--cognac); }
-.cuir .titre-section > .frappe { color: var(--noir); }
 .titre-section h2 { font-size: clamp(38px, 10vw, 96px); }
 .titre-section p { margin: 0; max-width: 46ch; }
-.titre-section .sol { color: var(--cuivre-sombre); }
-.cuir .titre-section .sol { color: var(--noir); }
 
 /* Catalogue : chaque pièce a sa fiche, numéro frappé, nom, détail en dessous */
 .catalogue { display: grid; gap: 40px; list-style: none; padding: 0; margin: 0; counter-reset: piece; }
 .catalogue > li { counter-increment: piece; }
 .fiche img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-.fiche figcaption { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; align-items: baseline; padding-top: 12px; border-top: 2px solid var(--cuivre-sombre); margin-top: 12px; }
+.fiche figcaption { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; align-items: baseline; margin-top: 14px; }
 .fiche figcaption::before { content: "N° " counter(piece, decimal-leading-zero); grid-row: span 2; font-family: var(--frappe); font-weight: 500; font-size: 12.5px; letter-spacing: .08em; color: var(--cognac); }
 .fiche b { font-family: var(--titre); font-weight: 500; font-size: 27px; line-height: 1.05; color: var(--noir); }
 .fiche span { font-size: 14.5px; color: var(--gris); }
 
-/* Tableau des métiers : comme l'enseigne peinte d'un atelier, en cases sur le cuir */
-.metiers-tableau { display: grid; gap: 0; list-style: none; padding: 0; margin: 0; counter-reset: metier; border-top: 2px solid var(--noir); }
-.metiers-tableau > li { counter-increment: metier; padding: 22px 0 24px; border-bottom: 2px solid var(--noir); }
-.metiers-tableau > li::before { content: counter(metier, decimal-leading-zero); display: block; font-family: var(--frappe); font-weight: 500; font-size: 13px; margin-bottom: 8px; }
+/* Les quatre métiers, deux par deux, séparés par l'espace et non par des traits */
+.metiers-tableau { display: grid; gap: 44px; list-style: none; padding: 0; margin: 0; counter-reset: metier; }
+.metiers-tableau > li { counter-increment: metier; }
+.metiers-tableau > li::before { content: counter(metier, decimal-leading-zero); display: block; font-family: var(--frappe); font-weight: 500; font-size: 13px; color: var(--cognac); margin-bottom: 8px; }
 .metiers-tableau h3 { font-size: clamp(28px, 7vw, 40px); margin-bottom: 12px; }
 .metiers-tableau p { margin: 0; max-width: 46ch; }
 /* Le détail de chaque métier, une ligne par pièce */
 .metiers-tableau ul { list-style: none; padding: 0; margin: 16px 0 0; max-width: 46ch; }
-.metiers-tableau ul li { padding: 7px 0; border-top: 1px solid rgba(22, 19, 15, .3); }
+.metiers-tableau ul li { padding: 3px 0; }
 
 /* Comptoir : le numéro de téléphone en très grand, puis horaires, adresse, écrire */
 .comptoir .frappe { color: var(--cognac); margin: 0 0 8px; }
 .telephone { display: inline-block; font-family: var(--affiche); font-size: clamp(32px, 10.2vw, 150px); line-height: 1; color: var(--cognac); text-decoration: none; white-space: nowrap; padding: 4px 0 12px; }
 .telephone:hover { color: var(--noir); }
-.comptoir .sol { color: var(--cuivre-sombre); margin: 18px 0 36px; }
-.colonnes { display: grid; gap: 36px; }
+.colonnes { display: grid; gap: 36px; margin-top: 36px; }
 .colonnes h3 { font-family: var(--frappe); font-weight: 500; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--cognac); margin-bottom: 12px; }
 .horaires { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; font-family: var(--frappe); font-size: 14.5px; }
 .horaires dt { color: var(--cognac); }
@@ -48,22 +43,19 @@
 .colonnes address { font-style: normal; }
 .colonnes address a, .colonnes .ecrire a { display: inline-block; padding: 8px 0; overflow-wrap: anywhere; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-.voir-tout { display: flex; justify-content: flex-end; margin-top: 36px; border-top: 2px solid var(--cuivre-sombre); }
+.voir-tout { display: flex; justify-content: flex-end; margin-top: 36px; }
 
 @media (min-width: 720px) {
   .tete-page { padding-top: 72px; padding-bottom: 40px; }
   .titre-section { grid-template-columns: minmax(0, 1fr) minmax(0, 32ch); align-items: end; gap: 20px 56px; margin-bottom: 48px; }
-  .titre-section > .frappe, .titre-section .sol { grid-column: 1 / -1; }
+  .titre-section > .frappe { grid-column: 1 / -1; }
   .catalogue { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 56px clamp(16px, 2.4vw, 36px); align-items: start; }
   /* Mise en page de catalogue imprimé : une grande pièce, les autres décalées */
   .catalogue > li { grid-column: span 2; }
   .catalogue > li:nth-child(5n+1) { grid-column: span 3; }
   .catalogue > li:nth-child(5n+2) { grid-column: span 3; margin-top: 18%; }
   .catalogue > li:nth-child(5n+1) img, .catalogue > li:nth-child(5n+2) img { aspect-ratio: 5 / 4; }
-  /* Deux par deux, comme les cases d'une enseigne peinte */
-  .metiers-tableau { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .metiers-tableau > li { padding: 28px clamp(16px, 3vw, 44px) 32px 0; }
-  .metiers-tableau > li:nth-child(even) { border-left: 2px solid var(--noir); padding-left: clamp(16px, 3vw, 44px); }
+  .metiers-tableau { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px clamp(32px, 6vw, 96px); }
   .metiers-tableau h3 { font-size: clamp(30px, 3.6vw, 52px); }
   .colonnes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 64px); }
 }

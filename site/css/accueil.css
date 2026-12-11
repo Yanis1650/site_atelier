@@ -3,11 +3,13 @@
 
 /* L'affiche : le cuivre du logo, le cavalier cabré sur son trait de sol, et sous le sol tout ce
    qu'il faut pour appeler ou venir sans descendre (comme l'accueil de Colombier Optique) */
-.affiche { display: grid; grid-template-rows: auto 1fr auto auto; min-height: calc(100svh - 62px - 58px); padding: 20px var(--marge) 22px; overflow: hidden; }
+.affiche { position: relative; display: grid; grid-template-rows: auto 1fr auto auto; min-height: calc(100svh - 62px - 58px); padding: 20px var(--marge) 22px; overflow: hidden; }
+/* La couture sellier : l'affiche cousue comme une pièce de cuir, fil clair en points réguliers */
+.affiche::after { content: ""; position: absolute; inset: 8px; border: 2px dashed rgba(244, 243, 240, .8); pointer-events: none; }
 .affiche-haut { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
 .affiche-scene { display: grid; align-content: end; justify-items: center; gap: 12px; padding-top: 20px; }
 .affiche .cavalier { width: min(56vw, 30svh, 640px); color: var(--noir); margin-bottom: -2px; }
-.affiche h1 { font-family: var(--affiche); font-weight: 400; font-size: clamp(50px, 15.5vw, 180px); line-height: .88; text-transform: uppercase; text-align: center; letter-spacing: -.01em; }
+.affiche h1 { font-family: var(--affiche); font-weight: 400; font-size: clamp(44px, 14vw, 180px); line-height: .88; text-transform: uppercase; text-align: center; letter-spacing: -.01em; }
 .affiche .sol { margin: 16px 0 18px; }
 .affiche-infos { display: grid; gap: 18px; }
 .affiche .accroche { margin: 0; max-width: 44ch; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.45; color: var(--noir); }
@@ -28,13 +30,13 @@
 .avis blockquote p { margin: 0 0 8px; }
 .avis figcaption { color: var(--gris); }
 
-/* 02 Le déroulé d'une commande ou d'une réparation, sous les métiers, sur le cuir */
+/* 02 Le déroulé d'une commande ou d'une réparation, sous les métiers */
 .deroule { margin-top: clamp(56px, 7vw, 96px); }
 .deroule > h3 { font-size: clamp(32px, 7vw, 64px); margin-bottom: 14px; }
 .deroule > p { max-width: 46ch; }
-.deroule ol { list-style: none; padding: 0; margin: 24px 0 0; display: grid; counter-reset: pas; border-top: 2px solid var(--noir); }
-.deroule li { counter-increment: pas; padding: 20px 0 22px; border-bottom: 2px solid var(--noir); }
-.deroule li::before { content: counter(pas, decimal-leading-zero); display: block; font-family: var(--frappe); font-weight: 500; font-size: 13px; margin-bottom: 8px; }
+.deroule ol { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 28px; counter-reset: pas; }
+.deroule li { counter-increment: pas; }
+.deroule li::before { content: counter(pas, decimal-leading-zero); display: block; font-family: var(--frappe); font-weight: 500; font-size: 13px; color: var(--cognac); margin-bottom: 8px; }
 .deroule h4 { font-size: clamp(26px, 6vw, 36px); margin-bottom: 8px; }
 .deroule li p { margin: 0; max-width: 34ch; }
 .deroule .note { margin: 28px 0 0; }
@@ -54,14 +56,13 @@
 
 @media (min-width: 720px) {
   .affiche { min-height: min(calc(100svh - 76px), 860px); padding-top: 26px; }
+  .affiche::after { inset: 12px; }
   .affiche .cavalier { width: min(70vw, 36svh, 640px); }
   .affiche-infos { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 18px 48px; }
   .affiche-pratique { grid-column: 2; grid-row: 1 / span 2; flex-direction: column; }
   .affiche .horaires, .affiche address { font-size: 19px; }
   .manifeste .suite { grid-template-columns: 1fr 1fr; gap: 48px; }
-  .deroule ol { grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 2px solid var(--noir); }
-  .deroule li { padding: 26px clamp(14px, 2vw, 28px) 30px; border-bottom: 0; border-left: 2px solid var(--noir); }
-  .deroule li:first-child { border-left: 0; padding-left: 0; }
+  .deroule ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px); }
   .avant-venir { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); }
   .encadre { padding: 34px; }
 }
