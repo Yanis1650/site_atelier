@@ -80,7 +80,8 @@ Cinq règles, écrites en tête de `site/css/base.css` :
 | Texte courant | IBM Plex Sans 400 et 600 (OFL) | Lisible, sobre, de la même famille que la mono |
 
 Contrastes vérifiés : noir sur la fin du dégradé 4,6:1, texte sur le papier 14:1, cognac et gris des
-légendes sur le papier 6:1. L'Ultra est très large : le téléphone se dimensionne en `vw` et se
+légendes sur le papier 6:1. Le grain du cuivre n'est fait que de reflets clairs (11/12/2026) : il ne
+baisse jamais ce contraste. L'ancien grain brun le faisait tomber à 3,1:1 par endroits. L'Ultra est très large : le téléphone se dimensionne en `vw` et se
 vérifie à 375 px et à 1440 px.
 
 ## Sources (relevées le 11/12/2026)

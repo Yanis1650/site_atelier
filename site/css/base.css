@@ -5,7 +5,8 @@
    2. coupé net : aucun arrondi, comme un cuir tranché ;
    3. le trait de sol du logo sépare ;
    4. le téléphone en grand, et en barre fixe sur téléphone ;
-   5. une forme de fond par section au plus (lasso, fer, cavalier), le grain sur le cuivre.
+   5. une forme de fond par section au plus (lasso, fer, cavalier), le grain sur le cuivre
+      (des reflets clairs seulement : il ne doit jamais assombrir ce qui est sous le texte noir).
    L'Ultra, très lourde, ne sert qu'au nom et au téléphone ; les titres sont en Rokkitt. */
 :root {
   --papier: #F4F3F0;        /* fond clair neutre */
