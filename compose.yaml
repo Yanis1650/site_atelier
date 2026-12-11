@@ -21,8 +21,8 @@ services:
     mem_limit: 64m
     cpus: 0.25
     pids_limit: 32
-    # Journal sans adresse IP (deploy/nginx.conf) : trois fichiers de 10 Mo au plus, les plus
-    # anciennes lignes effacées au-delà. Décrit dans site/confidentialite.html.
+    # Journal nginx sans adresse IP (deploy/nginx.conf) : trois fichiers de 10 Mo au plus. Traefik,
+    # en amont, garde l'IP et le navigateur six mois : c'est ce que décrit site/confidentialite.html.
     logging:
       driver: json-file
       options:

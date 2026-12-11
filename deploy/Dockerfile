@@ -1,9 +1,9 @@
 # Site de L'Atelier du Cuir servi par nginx (conventions du serveur drekky.fr : port exposé, jamais
 # publié ; sans root, lecture seule). Contexte de build : la racine du projet. Aucune étape de build :
 # le dossier site/ est servi tel quel.
-# nginx 1.31.8 ou plus (failles d'octobre 2026), image officielle lancée sous l'utilisateur nginx
-# (uid 101) : port 8080, pid et fichiers temporaires dans /tmp.
-FROM nginx:1.31.8-alpine
+# nginx 1.31.10 (version du serveur depuis le 06/12/2026), figée par son empreinte, image officielle
+# lancée sous l'utilisateur nginx (uid 101) : port 8080, pid et fichiers temporaires dans /tmp.
+FROM nginx:1.31.10-alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
 RUN apk upgrade --no-cache \
  && rm -rf /usr/share/nginx/html/* \
  && sed -i -e '/^user /d' -e 's,^pid .*,pid /tmp/nginx.pid;,' /etc/nginx/nginx.conf

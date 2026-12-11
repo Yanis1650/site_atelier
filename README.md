@@ -119,8 +119,8 @@ Seulement sur demande de Yanis, après accord de l'atelier :
 1. Choisir le domaine, ajouter le DNS, le vérifier avec un résolveur public (`nslookup <domaine> 1.1.1.1`).
 2. Retirer `X-Robots-Tag` de `deploy/securite.conf` ; ajouter `robots.txt`, `sitemap.xml`, la balise
    `canonical` et une image `og:image` (adresses absolues, donc avec le domaine).
-3. Vérifier que Traefik n'enregistre pas les adresses IP, sinon corriger `site/confidentialite.html`
-   (la page dit qu'aucune IP n'est gardée : c'est vrai pour nginx, pas encore vérifié pour Traefik).
+3. Fait le 11/12/2026 : Traefik garde l'IP, la page et le navigateur six mois ;
+   `site/confidentialite.html` le dit désormais (nginx, lui, n'écrit pas l'IP).
 4. Confirmer l'hébergeur dans les mentions légales (OVH, comme les autres sites du studio).
 5. **Umami** : créer le site dans `https://analytics.drekky.fr` avec le domaine, puis remplacer les
    deux `A-RENSEIGNER` de la balise Umami dans les 4 pages : `data-website-id` (l'identifiant donné
