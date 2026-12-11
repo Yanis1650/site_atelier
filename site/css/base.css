@@ -77,7 +77,8 @@ section { padding: 64px var(--marge); }
 .marque strong { font-family: var(--affiche); font-weight: 400; font-size: 17px; letter-spacing: .02em; display: none; }
 .navigation { display: flex; gap: 12px; font-size: 11.5px; }
 .navigation a { text-decoration: none; padding: 22px 0 19px; border-bottom: 3px solid transparent; }
-.navigation a:hover { border-color: var(--cognac); color: var(--cognac); }
+/* aria-current : posé par js/menu.js sur la rubrique de la section en cours de lecture */
+.navigation a:hover, .navigation a[aria-current] { border-color: var(--cognac); color: var(--cognac); }
 .entete .appel { display: none; }
 
 /* Le cavalier du logo, détouré, servi en masque : il prend la couleur du texte */

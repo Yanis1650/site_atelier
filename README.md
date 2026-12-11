@@ -20,7 +20,7 @@ Le menu mène aux sections ; chaque photo n'apparaît qu'une fois.
 | `/#atelier` | 01 L'atelier | Le manifeste et l'avis Google |
 | `/#savoir-faire` | 02 Savoir-faire | Harnachement, maroquinerie, garnissage, réparation, chacun avec sa liste ; déroulé d'une commande |
 | `/#realisations` | 03 Réalisations | Les 9 photos, numérotées comme un catalogue de sellerie, et une case « La vôtre ? » |
-| `/#contact` | 04 Venir à l'atelier | Téléphone en grand, horaires jour par jour, adresse, plans, e-mail, conseils avant de venir |
+| `/#contact` | 04 Venir à l'atelier | Téléphone en grand, horaires jour par jour, adresse, itinéraire, e-mail, conseils avant de venir |
 | `/mentions-legales`, `/confidentialite`, `/404` | Pages à part | Pages légales et page introuvable |
 
 Les anciennes pages `/savoir-faire`, `/realisations` et `/contact` ont été retirées le 11/12/2026,
@@ -37,6 +37,7 @@ l'atelier par téléphone (barre fixe sur mobile), e-mail ou sur place.
 site/            servi tel quel par nginx : 4 pages HTML, aucune étape de build
   umami.654f12c7.js  copie du traceur Umami du studio (la même que Maison Mae et l'agence)
   js/            refus-mesure.js : le bouton « Ne plus compter mes visites » de la confidentialité
+                 menu.js : souligne dans le menu la section en cours de lecture (accueil)
   css/           base (socle, en-tête, boutons, pied) · composants (catalogue, tableau, comptoir)
                  accueil (affiche et sections) · pages (légales, 404) ; 200 lignes au plus par fichier
   images/        photos en 800 et 1600 px, logo, silhouette.png (détourée), formes/ (lasso, fer)
