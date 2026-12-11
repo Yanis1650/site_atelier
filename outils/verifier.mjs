@@ -17,7 +17,7 @@ function fichiers(dossier) {
   })
 }
 
-// Une adresse du site (/contact, /images/x.jpg, /) vers le fichier servi, comme try_files de nginx.
+// Une adresse du site (/mentions-legales, /images/x.jpg, /) vers le fichier servi, comme try_files de nginx.
 function fichierServi(site, adresse) {
   const chemin = decodeURI(adresse.split('#')[0])
   if (chemin === '/') return join(site, 'index.html')

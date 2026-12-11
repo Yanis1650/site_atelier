@@ -10,13 +10,21 @@ le premier essai en Vue.js (retiré le 11/12/2026, il reste dans l'historique gi
 
 ## Ce que contient le site
 
-| Adresse | Page | Contenu |
+**Tout tient sur l'accueil**, comme le site de Colombier Optique (décidé le 11/12/2026) : le
+premier écran donne déjà le nom, le métier, Appeler, Itinéraire, Écrire, les horaires et l'adresse.
+Le menu mène aux sections ; chaque photo n'apparaît qu'une fois.
+
+| Adresse | Section | Contenu |
 |---|---|---|
-| `/` | Accueil | Le logo en affiche, la photo du cuir repoussé, le manifeste, le catalogue (5 pièces), les quatre métiers, le téléphone en grand |
-| `/savoir-faire` | Savoir-faire | Harnachement, maroquinerie, garnissage, réparation ; déroulé d'une commande |
-| `/realisations` | Catalogue | Les 9 photos, numérotées comme un catalogue de sellerie, et une case « La vôtre ? » |
-| `/contact` | Venir à l'atelier | Téléphone, horaires jour par jour, adresse, plans, e-mail, conseils avant de venir |
-| `/mentions-legales`, `/confidentialite`, `/404` | Pages légales et page introuvable | |
+| `/` | L'affiche | Le logo en affiche, une phrase sur le métier, Appeler, Itinéraire, Écrire, horaires, adresse |
+| `/#atelier` | 01 L'atelier | Le manifeste et l'avis Google |
+| `/#savoir-faire` | 02 Savoir-faire | Harnachement, maroquinerie, garnissage, réparation, chacun avec sa liste ; déroulé d'une commande |
+| `/#realisations` | 03 Réalisations | Les 9 photos, numérotées comme un catalogue de sellerie, et une case « La vôtre ? » |
+| `/#contact` | 04 Venir à l'atelier | Téléphone en grand, horaires jour par jour, adresse, plans, e-mail, conseils avant de venir |
+| `/mentions-legales`, `/confidentialite`, `/404` | Pages à part | Pages légales et page introuvable |
+
+Les anciennes pages `/savoir-faire`, `/realisations` et `/contact` ont été retirées le 11/12/2026,
+avant toute mise en ligne : pas de redirection. Elles restent dans l'historique git.
 
 **Aucune donnée collectée** : pas de formulaire, pas de cookie, pas de mesure d'audience, aucun
 contenu tiers. On joint l'atelier par téléphone (barre fixe sur mobile), e-mail ou sur place.
@@ -24,9 +32,9 @@ contenu tiers. On joint l'atelier par téléphone (barre fixe sur mobile), e-mai
 ## Architecture
 
 ```
-site/            servi tel quel par nginx : 7 pages HTML, aucune étape de build, aucun JavaScript
+site/            servi tel quel par nginx : 4 pages HTML, aucune étape de build, aucun JavaScript
   css/           base (socle, en-tête, formes, pied) · composants (catalogue, tableau, comptoir)
-                 accueil · pages ; 200 lignes au plus par fichier
+                 accueil (affiche et sections) · pages (légales, 404) ; 200 lignes au plus par fichier
   images/        photos en 800 et 1600 px, logo, silhouette.png (détourée), formes/*.svg
   polices/       Ultra, Rokkitt, IBM Plex Mono, IBM Plex Sans (woff2, servies par le site)
 deploy/          Dockerfile (nginx sans root), nginx.conf, securite.conf (CSP et en-têtes)

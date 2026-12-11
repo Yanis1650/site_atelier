@@ -1,20 +1,22 @@
-/* Accueil seulement : l'affiche (le logo devenu affiche western), la photo pleine, le manifeste. */
+/* La page d'accueil porte tout le site : l'affiche, puis 01 l'atelier, 02 savoir-faire,
+   03 réalisations, 04 venir à l'atelier. Les pages légales gardent pages.css. */
 
-/* L'affiche : le cuivre du logo sur tout l'écran, le cavalier cabré sur son trait de sol */
-.affiche { display: grid; grid-template-rows: auto 1fr auto auto; min-height: calc(100svh - 62px - 58px); padding: 20px var(--marge) 18px; overflow: hidden; }
-.affiche-haut, .affiche-bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
-.affiche-scene { display: grid; align-content: end; justify-items: center; gap: 12px; padding-top: 24px; }
-.affiche .cavalier { width: min(86vw, 52svh, 640px); color: var(--noir); margin-bottom: -2px; }
+/* L'affiche : le cuivre du logo, le cavalier cabré sur son trait de sol, et sous le sol tout ce
+   qu'il faut pour appeler ou venir sans descendre (comme l'accueil de Colombier Optique) */
+.affiche { display: grid; grid-template-rows: auto 1fr auto auto; min-height: calc(100svh - 62px - 58px); padding: 20px var(--marge) 22px; overflow: hidden; }
+.affiche-haut { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
+.affiche-scene { display: grid; align-content: end; justify-items: center; gap: 12px; padding-top: 20px; }
+.affiche .cavalier { width: min(56vw, 30svh, 640px); color: var(--noir); margin-bottom: -2px; }
 .affiche h1 { font-family: var(--affiche); font-weight: 400; font-size: clamp(50px, 15.5vw, 180px); line-height: .88; text-transform: uppercase; text-align: center; letter-spacing: -.01em; }
-.affiche .sol { margin: 16px 0 14px; }
-.affiche-bas a { text-decoration: none; border-bottom: 2px solid; padding: 16px 0 4px; }
-.affiche-bas a:hover { border-bottom-color: transparent; }
+.affiche .sol { margin: 16px 0 18px; }
+.affiche-infos { display: grid; gap: 18px; }
+.affiche .accroche { margin: 0; max-width: 44ch; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.45; color: var(--noir); }
+.affiche .actions { margin: 0; }
+.affiche-pratique { display: flex; flex-wrap: wrap; gap: 14px 40px; }
+.affiche .horaires dt { color: var(--noir); font-weight: 500; }
+.affiche address { font-style: normal; font-family: var(--frappe); font-size: 14.5px; }
 
-/* La photo pleine : le cuir repoussé, bord à bord, sa fiche frappée en dessous */
-.photo-pleine img { width: 100%; height: 62svh; min-height: 340px; object-fit: cover; object-position: 50% 38%; }
-.photo-pleine figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 12px var(--marge); border-bottom: 1.5px solid var(--cuivre-sombre); color: var(--cognac); }
-
-/* Le manifeste : une phrase en affiche, le reste en petit */
+/* 01 Le manifeste : une phrase en affiche, le reste en petit */
 .manifeste .frappe { color: var(--cognac); margin-bottom: 22px; }
 .manifeste .grand { font-family: var(--titre); font-weight: 500; font-size: clamp(32px, 5.6vw, 76px); line-height: 1.06; color: var(--noir); max-width: 20ch; margin-bottom: 36px; }
 .manifeste .suite { display: grid; gap: 28px; max-width: 980px; }
@@ -23,16 +25,47 @@
 .avis blockquote p { margin: 0 0 8px; }
 .avis figcaption { color: var(--gris); }
 
+/* 02 Le déroulé d'une commande ou d'une réparation, sous les métiers, sur le cuir */
+.deroule { margin-top: clamp(56px, 7vw, 96px); }
+.deroule > h3 { font-size: clamp(32px, 7vw, 64px); margin-bottom: 14px; }
+.deroule > p { max-width: 46ch; }
+.deroule ol { list-style: none; padding: 0; margin: 24px 0 0; display: grid; counter-reset: pas; border-top: 2px solid var(--noir); }
+.deroule li { counter-increment: pas; padding: 20px 0 22px; border-bottom: 2px solid var(--noir); }
+.deroule li::before { content: counter(pas, decimal-leading-zero); display: block; font-family: var(--frappe); font-weight: 500; font-size: 13px; margin-bottom: 8px; }
+.deroule h4 { font-size: clamp(26px, 6vw, 36px); margin-bottom: 8px; }
+.deroule li p { margin: 0; max-width: 34ch; }
+.deroule .note { margin: 28px 0 0; }
+
+/* 03 Dernière case du catalogue : la pièce de quelqu'un d'autre, à commander */
+.carte-commande { display: grid; align-content: space-between; gap: 24px; min-height: 100%; padding: 22px; text-decoration: none; }
+.carte-commande .cavalier { width: 70%; justify-self: end; }
+.carte-commande b { font-family: var(--affiche); font-weight: 400; font-size: clamp(28px, 4vw, 44px); line-height: 1; }
+.carte-commande:hover b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
+/* 04 Les conseils avant de venir, sous le comptoir */
+.avant-venir { display: grid; gap: 24px; margin-top: 56px; }
+.avant-venir h3 { font-size: clamp(30px, 6vw, 48px); margin-bottom: 14px; }
+.avant-venir p { max-width: 52ch; }
+.encadre { padding: 26px; }
+.encadre p:last-child { margin: 0; }
+
 @media (min-width: 720px) {
   .affiche { min-height: min(calc(100svh - 76px), 860px); padding-top: 26px; }
+  .affiche .cavalier { width: min(70vw, 36svh, 640px); }
+  .affiche-infos { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 18px 48px; }
+  .affiche-pratique { grid-column: 2; grid-row: 1 / span 2; flex-direction: column; }
   .manifeste .suite { grid-template-columns: 1fr 1fr; gap: 48px; }
+  .deroule ol { grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 2px solid var(--noir); }
+  .deroule li { padding: 26px clamp(14px, 2vw, 28px) 30px; border-bottom: 0; border-left: 2px solid var(--noir); }
+  .deroule li:first-child { border-left: 0; padding-left: 0; }
+  .avant-venir { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); }
+  .encadre { padding: 34px; }
 }
 
 /* Grand écran : le titre à gauche, le cavalier à droite, tous deux posés sur le même sol */
 @media (min-width: 1080px) {
   .affiche-scene { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: end; justify-items: start; gap: 0 40px; }
   /* Le sol du logo passe à 10,4 % de la largeur du cavalier au-dessus de ses sabots : le titre s'y pose */
-  .affiche h1 { font-size: clamp(84px, 8.8vw, 170px); text-align: left; order: -1; padding-bottom: calc(min(44vw, 58svh, 660px) * .104); }
-  .affiche .cavalier { width: min(100%, 58svh, 660px); justify-self: end; }
-  .photo-pleine img { height: 70svh; }
+  .affiche h1 { font-size: clamp(84px, 8.8vw, 170px); text-align: left; order: -1; padding-bottom: calc(min(44vw, 50svh, 600px) * .104); }
+  .affiche .cavalier { width: min(100%, 50svh, 600px); justify-self: end; }
 }

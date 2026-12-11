@@ -1,6 +1,6 @@
 // Aperçu local : node outils/apercu.mjs   (http://127.0.0.1:8095, jamais ouvert vers l'extérieur)
 // Pourquoi : voir le site avec les mêmes en-têtes que nginx (lus dans deploy/securite.conf, une seule
-// source) et les mêmes adresses propres (/contact sert contact.html), sans lancer Docker.
+// source) et les mêmes adresses propres (/mentions-legales sert mentions-legales.html), sans lancer Docker.
 import { createServer } from 'node:http'
 import { readFileSync, existsSync, statSync } from 'node:fs'
 import { join, extname, resolve, dirname, sep } from 'node:path'
