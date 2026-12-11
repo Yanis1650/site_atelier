@@ -122,14 +122,13 @@ Seulement sur demande de Yanis, après accord de l'atelier :
 3. Fait le 11/12/2026 : Traefik garde l'IP, la page et le navigateur six mois ;
    `site/confidentialite.html` le dit désormais (nginx, lui, n'écrit pas l'IP).
 4. Confirmer l'hébergeur dans les mentions légales (OVH, comme les autres sites du studio).
-5. **Umami** : créer le site dans `https://analytics.drekky.fr` avec le domaine, puis remplacer les
-   deux `A-RENSEIGNER` de la balise Umami dans les 4 pages : `data-website-id` (l'identifiant donné
-   par Umami) et `data-domains` (le domaine). Tant qu'ils restent, le traceur n'envoie rien, ni
-   depuis l'aperçu local ni depuis GitHub Pages.
+5. **Umami**, fait le 11/12/2026 : site « L'Atelier du Cuir » créé dans `https://analytics.drekky.fr`,
+   identifiant `131a92ac-12e1-481f-9cb8-20e7c6c795b7`, posé avec `data-domains="atelierducuir.drekky.fr"`
+   dans les 4 pages. Le traceur n'envoie rien depuis un autre domaine (aperçu local, GitHub Pages).
 6. `DOMAINE=<domaine> docker compose up -d --build`, puis la liste de contrôle de mise en ligne du studio.
-7. **Kuma** : ajouter un moniteur HTTP(s) sur `https://<domaine>/` dans l'Uptime Kuma du serveur et
-   noter son id ici ; inscrire aussi le site dans `~/apps/verifications/sites.json` et
-   `~/SERVEUR_DOCUMENTATION.md` (liste de contrôle, sections 3 et 7). Vérifier qu'Umami compte la visite.
+7. **Kuma**, fait le 11/12/2026 : moniteur id 11 sur `https://atelierducuir.drekky.fr/` (60 s,
+   2 réessais, alerte Telegram) ; site inscrit dans `~/apps/verifications/sites.json` et
+   `~/SERVEUR_DOCUMENTATION.md`.
 
 ## Limites connues
 
